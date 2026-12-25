@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "Redline Alley",
+ "short_name": "Redline",
+ "description": "Pixel-art drag racing",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#17181d",
+ "theme_color": "#17181d",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-240.png",
+   "sizes": "240x240",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-540.png",
+   "sizes": "540x540",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
