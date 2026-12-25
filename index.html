@@ -10,7 +10,7 @@
  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font:400 21px/1.2 "Jersey 20",ui-monospace,monospace;display:grid;grid-template-rows:auto minmax(0,1fr);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;padding-top:var(--st)}
+body{background:var(--bg);color:var(--ink);font:400 21px/1.2 "Jersey 20",ui-monospace,monospace;display:grid;grid-template-rows:auto minmax(0,1fr);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:var(--up);min-height:44px;padding:8px 12px;box-shadow:inset 0 -4px 0 #0004,inset 0 2px 0 #fff2;touch-action:manipulation}
 button:active{transform:translateY(2px)}button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -48,7 +48,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:30px;background:var(--hot)
 #dash,#rhud{display:none}
 body.race #top,body.race #side,body.race #plate{display:none}body.race #app{grid-row:1/3}
 body.race #app{display:block;position:relative}body.race #stage{position:absolute;inset:0 0 auto 0}
-#app{--st:0px}#dash{bottom:var(--sb)}body.race #dash{display:block;position:absolute;left:0;right:0;pointer-events:none}
+#dash{bottom:var(--sb)}body.race #dash{display:block;position:absolute;left:0;right:0;pointer-events:none}
 #dcv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #dash button{position:absolute;background:none;box-shadow:none;min-height:0;padding:0;touch-action:none;pointer-events:auto}#dash button:active{transform:none}
 body.race #rhud{display:block;position:absolute;inset:0;pointer-events:none}
@@ -88,12 +88,12 @@ input[type=color]{width:100%;height:44px;border:0;padding:0;background:none}
 @media(prefers-reduced-motion:reduce){#cards .tile{animation:none}}
 /* places */
 #tabs{display:none}#top{position:absolute;z-index:3;top:0;right:0;border:0;background:none;padding:calc(8px + var(--st)) calc(12px + var(--sr)) 0 0;pointer-events:none}#top>*{pointer-events:auto}#top h1,#plate{display:none}
-#cash{background:#17181de6;padding:7px 12px;line-height:30px;font-size:26px}#top #snd{min-height:44px;background:#17181de6;box-shadow:none;color:var(--dim)}body:not([data-view=home]) #snd{display:none}
+#top{gap:4px}#cash{line-height:44px;font-size:28px;text-shadow:0 2px 0 #0b0b0f,2px 0 0 #0b0b0f,-2px 0 0 #0b0b0f,0 -2px 0 #0b0b0f}#top #snd{width:44px;min-height:44px;padding:0;background:none;box-shadow:none;font-size:0}#snd::before{content:"";display:block;margin:auto;width:22px;height:4px;background:var(--ink);box-shadow:0 0 0 2px #0b0b0f,0 -8px var(--ink),0 -8px 0 2px #0b0b0f,0 8px var(--ink),0 8px 0 2px #0b0b0f}body:not([data-view=home]) #snd{display:none}
 body{grid-template-rows:minmax(0,1fr)}#app{position:relative;grid-template:minmax(0,1fr)/minmax(0,1fr)}#stage{grid-area:1/1}body:not([data-view=panel]) #side{display:none}
 #places{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}#places>*{pointer-events:auto}body.race #places,body.race #drawer{display:none}
-.who{position:absolute;left:calc(12px + var(--sl));top:calc(8px + var(--st));background:#17181de6;padding:7px 12px;line-height:30px;color:var(--dim)}.who b{font-size:26px;color:var(--ink);margin-right:10px}@media(max-width:480px){.who span{display:none}#top #snd{font-size:18px;padding:6px}}
-.spot{position:absolute;background:none;box-shadow:none;padding:0;min-height:0;display:grid;place-items:start center}.spot span,.pin,.more{background:#17181dee;color:var(--ink);font-size:21px;line-height:1;padding:5px 9px;white-space:nowrap}.spot span{margin-top:-8px}.spot[data-k=race] span{background:var(--hot);color:#16171c;font-size:28px;margin-top:0;align-self:center}
-.spot.car{place-items:end center}.spot.car span{margin:0 0 -4px}.spot[data-k=crates]{place-items:end center}.spot[data-k=tune]{place-items:center}.spot i{font-style:normal;color:var(--hot)}
+.who{position:absolute;left:calc(12px + var(--sl));top:calc(8px + var(--st));background:#17181de6;padding:7px 12px;line-height:30px;color:var(--dim)}.who b{font-size:26px;color:var(--ink);margin-right:10px}
+.spot{position:absolute;background:none;box-shadow:none;padding:0;min-height:0;display:grid;place-items:start center}.spot span,.pin,.more{background:#17181dee;color:var(--ink);font-size:21px;line-height:1;padding:5px 9px;white-space:nowrap}.spot{place-items:end center}.spot span{background:#14121de0;font-size:19px;padding:3px 8px 4px;margin-bottom:-24px}.spot[data-k=race]{place-items:center}.spot[data-k=race] span{background:var(--hot);color:#16171c;font-size:28px;padding:5px 14px;margin:22px 0 0;box-shadow:0 0 0 3px #16171c,0 0 0 5px var(--hot)}
+.spot[data-k=shop]{place-items:end start}.spot[data-k=shop] span{margin-left:10px}.spot.car span{margin-bottom:-34px;font-size:22px}.spot.car small{display:inline;font-size:18px;color:var(--dim);margin-left:8px}.spot i{font-style:normal;color:var(--hot)}#places{padding-left:var(--sl)}
 .spot:hover span{outline:2px solid var(--hot)}
 .back{position:absolute;left:calc(12px + var(--sl));top:calc(8px + var(--st))}.ttl{position:absolute;left:calc(92px + var(--sl));top:calc(8px + var(--st));line-height:44px;margin:0;font-size:28px;pointer-events:none!important;text-shadow:0 2px 0 #0b0b0f}
 .pin{position:absolute;transform:translateX(-50%);min-height:44px;box-shadow:inset 0 -3px 0 #0006}.pin:active{transform:translate(-50%,2px)}.pin.t{top:calc(62px + var(--st))}.pin.b{bottom:calc(12px + var(--sb))}.more{position:absolute;right:calc(12px + var(--sr));bottom:calc(66px + var(--sb))}
@@ -118,7 +118,7 @@ body[data-view=panel] #app{grid-template:minmax(0,1fr)/minmax(0,1fr) auto}body[d
 .more.up{bottom:auto;top:calc(62px + var(--st))}@media(min-width:720px){.more.up{top:calc(8px + var(--st))}}
 .tag{position:absolute;left:0;top:0;background:var(--ink);color:#16171c;font-size:16px;line-height:1;padding:3px 6px}.tag.on{background:var(--hot)}.bb .sell{flex:0 1 auto}
 </style></head><body>
-<header id="top"><h1>Redline Alley</h1><span id="cash"></span><button id="snd">Menu</button><claude-share></claude-share></header>
+<header id="top"><h1>Redline Alley</h1><span id="cash"></span><button id="snd" aria-label="Menu"></button><claude-share></claude-share></header>
 <main id="app">
  <section id="stage"><canvas id="cv" aria-label="Game view"></canvas><div id="plate"></div>
   <div id="rhud"><div id="prog"><i id="p1"></i><i id="p2"></i></div><button id="quit" aria-label="Pause"></button><output id="tm"></output><button id="toline"></button><div id="msg" aria-live="polite"></div></div>
@@ -127,5 +127,5 @@ body[data-view=panel] #app{grid-template:minmax(0,1fr)/minmax(0,1fr) auto}body[d
  <section id="dash" aria-label="Dashboard"><canvas id="dcv"></canvas>
   <button id="b-cl" aria-label="Clutch"></button><button id="b-br" aria-label="Brake"></button><button id="b-up" aria-label="Shift up"></button><button id="b-dn" aria-label="Shift down"></button><button id="b-nos" aria-label="Nitrous"></button><button id="b-gas" aria-label="Gas"></button></section>
 </main><div id="crate" hidden role="dialog" aria-label="Crate"><canvas id="ccv"></canvas><div id="cbox"></div></div><div id="toast" role="status"></div>
-<script>self.APP=true</script><script src="sim.js"></script><script src="dash.js"></script><script src="tofu-art.js"></script><script src="sprites.js"></script><script src="art.js"></script><script src="cars-art.js"></script><script src="track.js"></script><script src="parts-art.js"></script><script src="engine-art.js"></script><script src="scene.js"></script><script src="game.js"></script>
+<script>self.APP=true</script><script src="sim.js"></script><script src="dash.js"></script><script src="tofu-art.js"></script><script src="sprites.js"></script><script src="art.js"></script><script src="cars-art.js"></script><script src="track.js"></script><script src="parts-art.js"></script><script src="engine-art.js"></script><script src="garage.js"></script><script src="scene.js"></script><script src="game.js"></script>
 </body></html>
